@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MHE 613 Course Specification</title>
+
+  <style>
+    :root{
+      --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569;
+      --line:#e2e8f0; --accent:#1d4ed8; --accent2:#2563eb; --soft:#eef2ff;
+      --shadow: 0 10px 22px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    html, body {max-width:100%; overflow-x:hidden; scroll-behavior:smooth;}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.6;
+      -webkit-text-size-adjust:100%;
+    }
+    .wrap{max-width:1000px; margin:0 auto; padding:18px 12px 60px;}
+    .hero{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff; border-radius:16px; padding:18px; box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0; font-weight:800; font-size:clamp(18px,2.8vw,22px); line-height:1.25;}
+    .hero p{margin:10px 0 0; font-size:clamp(13px,2.2vw,14px); opacity:.95;}
+    .nav{
+      margin-top:12px; background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22); border-radius:14px;
+      padding:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    }
+    .nav a{
+      text-decoration:none; color:#fff; font-weight:700; font-size:13px;
+      border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.10);
+      padding:8px 10px; border-radius:999px;
+    }
+    .nav a:hover{background:rgba(255,255,255,.18)}
+    .card{
+      margin-top:14px; background:var(--card); border:1px solid var(--line);
+      border-radius:16px; padding:14px; box-shadow:var(--shadow);
+    }
+    h2{margin:0; font-weight:800; font-size:clamp(16px,2.4vw,18px); line-height:1.25;}
+    p.sub{margin:8px 0 0; color:var(--muted); font-size:clamp(13px,2.2vw,14px);}
+    ul,ol{margin:8px 0 0 18px; padding:0;}
+    li{margin:7px 0; font-size:clamp(13px,2.2vw,14px);}
+    details{
+      margin-top:12px; border:1px solid var(--line); border-radius:14px;
+      background:#fff; overflow:hidden;
+    }
+    summary{
+      cursor:pointer; user-select:none;
+      font-weight:800; font-size:clamp(13px,2.2vw,14px);
+      list-style:none; padding:12px; background:var(--soft);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom:1px solid var(--line);
+    }
+    summary::-webkit-details-marker{display:none;}
+    .reveal{display:inline-flex; align-items:center; gap:8px; font-weight:800; color:var(--accent);}
+    .chev{
+      width:26px; height:26px; border-radius:999px; border:1px solid var(--line);
+      background:#fff; color:var(--muted); font-size:14px; line-height:24px; text-align:center;
+      transform:rotate(0deg); transition:transform .15s ease;
+      flex:0 0 auto;
+    }
+    details[open] .chev{transform:rotate(180deg);}
+    .content{padding:12px;}
+    .table-wrap{
+      width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;
+      margin-top:10px; border-radius:12px;
+    }
+    table{width:100%; min-width:680px; border-collapse:collapse;}
+    th,td{border:1px solid var(--line); padding:10px; font-size:clamp(13px,2.2vw,14px); vertical-align:top;}
+    th{background:var(--soft); text-align:left; font-weight:800;}
+    .pill{
+      display:inline-block; padding:4px 10px; border-radius:999px;
+      border:1px solid var(--line); background:#fff; font-weight:800; font-size:12px;
+      color:var(--muted);
+    }
+    .topbtn{
+      position:fixed; right:14px; bottom:14px; z-index:9999;
+      display:none; text-decoration:none; background:var(--accent); color:#fff;
+      padding:10px 12px; border-radius:999px; font-size:13px; font-weight:800;
+      box-shadow:0 12px 24px rgba(2,6,23,.20); border:1px solid rgba(255,255,255,.20);
+    }
+    .topbtn.show{display:inline-block;}
+    .footer{margin-top:18px; font-size:12px; color:var(--muted); text-align:center; padding:0 8px;}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+
+<body>
+<a id="top"></a>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>MHE 613: Principles of Teaching and Learning I</h1>
+    <h3>Foundations of Teaching and Learning in HPE</h3>
+    <p>
+      Start: 8 March 2026 | Delivery: Moodle (Asynchronous) + Weekly Live Sessions (Zoom)
+    </p>
+
+    <div class="nav" aria-label="Internal navigation">
+      <a href="#overview">Overview</a>
+      <a href="#timetable">Course Timetable</a>
+      <a href="#clos">CLOs</a>
+      <a href="#alignment">Alignment</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#readings">Readings</a>
+      <a href="#week1">Week 1</a>
+      <a href="#week2">Week 2</a>
+      <a href="#week3">Week 3</a>
+      <a href="#week4">Week 4</a>
+      <a href="#annexes">Annexes</a>
+    </div>
+  </div>
+
+  <div class="card" id="overview">
+    <h2>Course Overview</h2>
+    <p class="sub">
+      This course introduces the foundational principles of teaching and learning in health professions education.
+      It explores the philosophical and theoretical bases of education, the evolution of medical education, major learning theories, and key cognitive processes that shape learning.
+      Students examine Bloom’s taxonomy, domains of learning, and the development of measurable learning outcomes, followed by application of constructive alignment to ensure coherence between learning outcomes, teaching strategies, and assessment methods.
+      The course emphasizes reflective practice and instructional design, preparing learners for the applied teaching practice addressed in the subsequent course.
+    </p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Course Specification</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Course Code and Title:</strong> MHE 613: Principles of Teaching and Learning I</li>
+          <li><strong>Program:</strong> Master of Health Professions Education</li>
+          <li><strong>Institution:</strong> National University</li>
+          <li><strong>Credit Hours:</strong> 3 (2 + 1)</li>
+          <li><strong>Duration:</strong> 4 Weeks</li>
+          <li><strong>Level:</strong> Master’s Level</li>
+          <li><strong>Start Date:</strong> 8 March 2026</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="timetable">
+    <h2>Course Timetable (Student Version)</h2>
+    <p class="sub">
+      Use this timetable to plan your weekly learning. <span class="pill">Live session links</span> and any updates will be posted on Moodle.
+    </p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Timetable Overview</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:14%;">Week</th>
+                <th style="width:18%;">Dates</th>
+                <th style="width:24%;">Core Theme</th>
+                <th style="width:22%;">Key Deliverables</th>
+                <th style="width:22%;">Weekly Live Session (Zoom)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Week 1</strong></td>
+                <td>8–14 March 2026</td>
+                <td>Historical foundations of Teaching and Learning in HPE</td>
+                <td>
+                  <ul>
+                    <li>Discussion forum (Week 1)</li>
+                    <li>1-page reflection activity</li>
+                  </ul>
+                </td>
+                <td>
+                  <strong>Live Session 1</strong><br>
+                  <span class="muted">Focus:</span> Course orientation + foundations of HPE teaching and learning<br>
+                  <span class="muted">Date/Time:</span> To be posted on Moodle
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Week 2</strong></td>
+                <td>15–21 March 2026</td>
+                <td>Learning Theories and Cognitive Processes</td>
+                <td>
+                  <ul>
+                    <li>Discussion forum (Week 2)</li>
+                    <li>Learning theory and cognition application activity</li>
+                  </ul>
+                </td>
+                <td>
+                  <strong>Live Session 2</strong><br>
+                  <span class="muted">Focus:</span> How learning theories, memory, attention, and cognitive load inform teaching<br>
+                  <span class="muted">Date/Time:</span> To be posted on Moodle
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Week 3</strong></td>
+                <td>22–28 March 2026</td>
+                <td>Domains of Learning and Learning Outcomes</td>
+                <td>
+                  <ul>
+                    <li>Discussion forum (Week 3)</li>
+                    <li>Group task: outcomes across three domains</li>
+                    <li>Peer feedback participation</li>
+                  </ul>
+                </td>
+                <td>
+                  <strong>Live Session 3</strong><br>
+                  <span class="muted">Focus:</span> Writing measurable outcomes using Bloom’s taxonomy<br>
+                  <span class="muted">Date/Time:</span> To be posted on Moodle
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Week 4</strong></td>
+                <td>29 March – 4 April 2026</td>
+                <td>Constructive Alignment and Teaching Session Design</td>
+                <td>
+                  <ul>
+                    <li>Discussion forum (Week 4)</li>
+                    <li>Constructive alignment teaching session design task</li>
+                  </ul>
+                </td>
+                <td>
+                  <strong>Live Session 4</strong><br>
+                  <span class="muted">Focus:</span> Constructive alignment workshop + session design briefing<br>
+                  <span class="muted">Date/Time:</span> To be posted on Moodle
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sub" style="margin-top:10px;">
+          <strong>Student tip:</strong> Complete the readings early in the week, participate in the forum mid-week,
+          and use the live session to consolidate concepts and clarify the weekly task.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="clos">
+    <h2>Course Learning Outcomes (CLOs)</h2>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — CLO List</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ol>
+          <li>Explain the philosophical and theoretical foundations of teaching and learning in health professions education.</li>
+          <li>Analyze major learning theories and cognitive processes that influence educational practice.</li>
+          <li>Construct measurable learning outcomes using Bloom’s taxonomy across cognitive, affective, and psychomotor domains.</li>
+          <li>Apply principles of constructive alignment in course and session design.</li>
+          <li>Reflect critically on personal teaching philosophy and professional development as an educator.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="alignment">
+    <h2>Alignment of CLOs with Teaching Methods and Assessment</h2>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Alignment Table</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Learning Outcome (CLO)</th>
+                <th>Teaching / Learning Strategies</th>
+                <th>Assessment Methods</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Explain the philosophical and theoretical foundations of teaching and learning in health professions education.</td>
+                <td>Interactive lectures, guided readings</td>
+                <td>Reflection paper</td>
+              </tr>
+              <tr>
+                <td>2. Analyze major learning theories and cognitive processes that influence educational practice.</td>
+                <td>Workshops, case discussions, guided reading, small-group dialogue</td>
+                <td>Learning theory and cognition application assignment</td>
+              </tr>
+              <tr>
+                <td>3. Construct measurable learning outcomes using Bloom’s taxonomy across cognitive, affective, and psychomotor domains.</td>
+                <td>Hands-on workshops, peer feedback sessions</td>
+                <td>Learning outcomes design task</td>
+              </tr>
+              <tr>
+                <td>4. Apply principles of constructive alignment in course and session design.</td>
+                <td>Curriculum design exercises, case analysis</td>
+                <td>Constructive alignment assignment</td>
+              </tr>
+              <tr>
+                <td>5. Reflect critically on personal teaching philosophy and professional development as an educator.</td>
+                <td>Reflective writing, peer discussion</td>
+                <td>Reflective journal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="assessment">
+    <h2>Assessment Methods and Weighting</h2>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Assessment Table</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Assessment Component</th>
+                <th>Weight (%)</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Class Participation and Reflection Journal</td>
+                <td>20%</td>
+                <td>Reflection on teaching philosophy and professional development as an educator.</td>
+              </tr>
+              <tr>
+                <td>Learning Theory and Cognition Application Assignment</td>
+                <td>30%</td>
+                <td>Analysis of selected learning theories and cognitive principles and their application in health professions education.</td>
+              </tr>
+              <tr>
+                <td>Learning Outcomes Design Task</td>
+                <td>25%</td>
+                <td>Development of measurable learning outcomes using Bloom’s taxonomy and peer review.</td>
+              </tr>
+              <tr>
+                <td>Constructive Alignment Assignment</td>
+                <td>25%</td>
+                <td>Design of a short teaching session aligning learning outcomes, teaching strategies, and assessment methods.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="reveal">Show / Hide — Course Evaluation and Improvement Plan</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          Course effectiveness will be evaluated through student feedback, instructor reflective review, and program committee monitoring.
+          Continuous improvement will focus on alignment with program outcomes and current best practices in health professions education.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="readings">
+    <h2>References and Further Reading</h2>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Core References</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ol>
+          <li>Swanwick, T. (2010). <em>Understanding Medical Education: Evidence, Theory and Practice.</em> Wiley-Blackwell.</li>
+          <li>Biggs, J., &amp; Tang, C. (2011). <em>Teaching for Quality Learning at University.</em> Open University Press.</li>
+          <li>Merriam, S.B., &amp; Bierema, L.L. (2013). <em>Adult Learning: Linking Theory and Practice.</em> Jossey-Bass.</li>
+          <li>Harden, R.M., &amp; Crosby, J. (2000). AMEE Guide No. 20: The good teacher is more than a lecturer. <em>Medical Teacher</em>, 22(4), 334–347.</li>
+          <li>Kaufman, D.M. (2003). Applying educational theory in practice. <em>BMJ</em>, 326, 213–216.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="week1">
+    <h2>Week 1:Historical Foundations of Teaching and Learning in HPE</h2>
+    <p class="sub"><strong>Dates:</strong> 8 March 2026 – 14 March 2026</p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Topics</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Historical development of medical education</li>
+          <li>Philosophical foundations of education</li>
+          <li>Key educational concepts: education, instruction, teaching, and learning</li>
+          <li>Roles and responsibilities of teachers and learners in HPE</li>
+          <li>Professional identity of the medical educator</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Learning Resources (Week 1)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Reading 1:</strong> Swanwick, T. (2010). <em>Understanding Medical Education: Evidence, Theory and Practice</em>, Chapters 1–2.</li>
+          <li><strong>Reading 2:</strong> Harden, R.M. (2000). The integration ladder: a tool for curriculum planning. <em>Medical Education</em>, 34(7), 551–557.</li>
+          <li><strong>Suggested Video:</strong> What Is Health Professions Education?</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Discussion / Activities</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div><strong>Discussion:</strong></div>
+        <ol>
+          <li>What are the major milestones in the development of health professions education?</li>
+          <li>How have the roles of teachers and learners changed in contemporary HPE?</li>
+        </ol>
+        <div style="margin-top:10px;"><strong>Activity:</strong> Write a one-page reflection on your role as an educator in modern health professions education.</div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Live Session 1 (Week 1)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          <strong>Live Session 1:</strong> Course orientation + foundations of teaching and learning in HPE.<br>
+          <strong>Date/Time:</strong> To be posted on Moodle.<br>
+          <strong>Link:</strong> Moodle will contain the Zoom link and any pre-session tasks.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="week2">
+    <h2>Week 2: Learning Theories and Cognitive Processes</h2>
+    <p class="sub"><strong>Dates:</strong> 15 March 2026 – 21 March 2026</p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Topics</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Behaviorism</li>
+          <li>Cognitivism</li>
+          <li>Constructivism</li>
+          <li>Social learning theory</li>
+          <li>Adult learning theory (Andragogy)</li>
+          <li>Attention, memory, and information processing</li>
+          <li>Cognitive load and implications for teaching design</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Learning Resources (Week 2)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Reading 1:</strong> Kaufman, D.M., &amp; Mann, K.V. (2010). Teaching and learning in medical education: how theory can inform practice. <em>Academic Medicine</em>, 85(7), 1089–1095.</li>
+          <li><strong>Reading 2:</strong> Merriam, S.B., &amp; Bierema, L.L. (2013). <em>Adult Learning: Linking Theory and Practice.</em></li>
+          <li><strong>Suggested Video:</strong> Learning theories and cognitive principles overview.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Discussion / Activities</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div><strong>Discussion:</strong></div>
+        <ol>
+          <li>Which learning theory best fits your teaching philosophy, and why?</li>
+          <li>How do memory, attention, and cognitive load influence the way you design learning activities?</li>
+        </ol>
+        <div style="margin-top:10px;"><strong>Activity:</strong> Select two learning theories and one cognitive principle, then explain how they can inform teaching decisions in your context.</div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Live Session 2 (Week 2)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          <strong>Live Session 2:</strong> Applying learning theories, memory, attention, and cognitive load to educational practice.<br>
+          <strong>Date/Time:</strong> To be posted on Moodle.<br>
+          <strong>Link:</strong> Moodle will contain the Zoom link and any pre-session tasks.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="week3">
+    <h2>Week 3: Domains of Learning and Learning Outcomes</h2>
+    <p class="sub"><strong>Dates:</strong> 22 March 2026 – 28 March 2026</p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Topics</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Bloom’s taxonomy</li>
+          <li>Cognitive, affective, and psychomotor domains</li>
+          <li>Constructing measurable learning outcomes</li>
+          <li>SMART learning outcomes</li>
+          <li>Common errors in writing outcomes</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Learning Resources (Week 3)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Reading 1:</strong> Anderson, L.W. et al. (2001). <em>A Taxonomy for Learning, Teaching and Assessing.</em></li>
+          <li><strong>Reading 2:</strong> Biggs, J., &amp; Tang, C. (2011). <em>Teaching for Quality Learning at University</em>, Chapters 2–3.</li>
+          <li><strong>Suggested Video:</strong> Bloom’s taxonomy and learning outcomes.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Discussion Forum Questions (Week 3)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Why is alignment important between learning outcomes, teaching strategies, and assessment methods?</li>
+          <li>What common mistakes do educators make when writing learning outcomes, and how can they be corrected?</li>
+          <li>Write one learning outcome in each domain for a topic you teach and explain your choice of action verbs.</li>
+          <li>How can Bloom’s taxonomy help raise the cognitive level of learning activities without creating content overload?</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Activities / Workshop</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Workshop:</strong> Each group presents three learning outcomes across the three learning domains.</li>
+          <li><strong>Hands-on exercise:</strong> Develop measurable learning outcomes and participate in a peer feedback session.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Live Session 3 (Week 3)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          <strong>Live Session 3:</strong> Writing measurable learning outcomes + Bloom’s taxonomy workshop + peer review guidance.<br>
+          <strong>Date/Time:</strong> To be posted on Moodle.<br>
+          <strong>Link:</strong> Moodle will contain the Zoom link and any pre-session tasks.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="week4">
+    <h2>Week 4: Constructive Alignment and Teaching Session Design</h2>
+    <p class="sub"><strong>Dates:</strong> 29 March 2026 – 4 April 2026</p>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Topics</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Principles of constructive alignment</li>
+          <li>Aligning learning outcomes, teaching strategies, and assessment methods</li>
+          <li>Designing a short teaching session in health professions education</li>
+          <li>Common alignment problems in curriculum and session design</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Learning Resources (Week 4)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li><strong>Reading 1:</strong> Biggs, J., &amp; Tang, C. (2011). <em>Teaching for Quality Learning at University.</em></li>
+          <li><strong>Reading 2:</strong> Kaufman, D.M. (2003). Applying educational theory in practice. <em>BMJ</em>, 326, 213–216.</li>
+          <li><strong>Suggested Video:</strong> Constructive alignment in course design.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Discussion / Activities</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div><strong>Discussion:</strong></div>
+        <ol>
+          <li>Why is constructive alignment central to effective course and session design?</li>
+          <li>What are the consequences of misalignment between outcomes, teaching methods, and assessment?</li>
+        </ol>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Teaching Session Design Task</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          <strong>Activity:</strong> Design a short teaching session using constructive alignment, clearly linking learning outcomes, teaching strategy, and assessment method.
+        </p>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Live Session 4 (Week 4)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <p class="sub" style="margin-top:0;">
+          <strong>Live Session 4:</strong> Constructive alignment workshop + teaching session design guidance and Q&amp;A.<br>
+          <strong>Date/Time:</strong> To be posted on Moodle.<br>
+          <strong>Link:</strong> Moodle will contain the Zoom link and any pre-session tasks.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="annexes">
+    <h2>Annexes</h2>
+
+    <details open>
+      <summary><span class="reveal">Show / Hide — Annex 1 (Alignment Table)</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Learning Outcome (CLO)</th>
+                <th>Teaching / Learning Strategies</th>
+                <th>Assessment Methods</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Explain the philosophical and theoretical foundations of teaching and learning in health professions education.</td>
+                <td>Interactive lectures, guided readings</td>
+                <td>Reflection paper</td>
+              </tr>
+              <tr>
+                <td>2. Analyze major learning theories and cognitive processes that influence educational practice.</td>
+                <td>Workshops, case discussions, guided reading, small-group dialogue</td>
+                <td>Learning theory and cognition application assignment</td>
+              </tr>
+              <tr>
+                <td>3. Construct measurable learning outcomes using Bloom’s taxonomy across cognitive, affective, and psychomotor domains.</td>
+                <td>Hands-on workshops, peer feedback sessions</td>
+                <td>Learning outcomes design task</td>
+              </tr>
+              <tr>
+                <td>4. Apply principles of constructive alignment in course and session design.</td>
+                <td>Curriculum design exercises, case analysis</td>
+                <td>Constructive alignment assignment</td>
+              </tr>
+              <tr>
+                <td>5. Reflect critically on personal teaching philosophy and professional development as an educator.</td>
+                <td>Reflective writing, peer discussion</td>
+                <td>Reflective journal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="reveal">Show / Hide — Course Closure Notes</span><span class="chev">⌄</span></summary>
+      <div class="content">
+        <ul>
+          <li>Assessment submission instructions will be provided on Moodle.</li>
+          <li>Ensure all tasks are submitted before the stated deadlines.</li>
+          <li>Review the CLOs and reflect on how theoretical principles can be applied in your own teaching context.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="footer">MHE 613 | MHPE</div>
+</div>
+
+<a class="topbtn" id="backToTop" href="#top" aria-label="Back to top">Back to top</a>
+
+<script>
+  (function(){
+    var btn = document.getElementById('backToTop');
+    function toggle(){ (window.scrollY > 500) ? btn.classList.add('show') : btn.classList.remove('show'); }
+    window.addEventListener('scroll', toggle, {passive:true});
+    toggle();
+  })();
+</script>
+
+</body>
+</html>
